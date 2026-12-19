@@ -45,7 +45,7 @@ config.execution_role.role_name  # "pipeline-role"
 | **Azure** | `pydantypes.cloud.azure` | Blob Storage URIs, resource IDs, Key Vault names, subscription IDs |
 | **GCP** | `pydantypes.cloud.gcp` | GCS URIs, project IDs, service account emails, Cloud Run services |
 | **DevOps** | `pydantypes.devops` | Docker image refs, Git SHAs/refs/URLs, K8s names/labels, Helm charts, Terraform addresses |
-| **Web** | `pydantypes.web` | Hosts, URNs, slugs, JWTs, MIME types, FQDNs, port ranges, Bearer tokens, hashes |
+| **Web** | `pydantypes.web` | Hosts, URNs, Data URIs, slugs, JWTs, MIME types, FQDNs, port ranges, Bearer tokens, hashes |
 | **Data** | `pydantypes.data` | SQL identifiers, Kafka topics, connection strings, column names |
 | **AI** | `pydantypes.ai` | Classification labels with lifecycle, deprecation, alias resolution |
 
