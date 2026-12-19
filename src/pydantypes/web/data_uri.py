@@ -25,7 +25,11 @@ _PARAM_RE = re.compile(rf"^{_TOKEN}=(?:\"[^\"]+\"|[^;\s\"]+)$")
 
 # Source: https://datatracker.ietf.org/doc/html/rfc2397
 class DataUri(str):
-    """A data URI like data:text/plain;base64,SGVsbG8= with parsed components."""
+    """A data URI like data:text/plain;base64,SGVsbG8= with parsed components.
+
+    Parameters follow RFC 2397 name=value syntax, Base64 payloads must be padded,
+    and parameter values cannot contain commas or semicolons.
+    """
 
     _pattern: ClassVar[re.Pattern[str]] = re.compile(r"^(?i:data):(?P<header>[^,]*),(?P<data>.*)$")
 
@@ -35,7 +39,7 @@ class DataUri(str):
 
     def __new__(cls, value: str) -> DataUri:
         """Create and validate a new DataUri instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "data_uri",
@@ -55,7 +59,7 @@ class DataUri(str):
         params = parts[1:] if parts else []
 
         if type_part:
-            if not _MEDIA_TYPE_RE.match(type_part):
+            if not _MEDIA_TYPE_RE.fullmatch(type_part):
                 raise PydanticCustomError(
                     "data_uri",
                     "Invalid Data URI: invalid media type. Got: {value}",
@@ -68,7 +72,7 @@ class DataUri(str):
             media_type = "text/plain;charset=US-ASCII"
 
         for param in params:
-            if not _PARAM_RE.match(param):
+            if not _PARAM_RE.fullmatch(param):
                 raise PydanticCustomError(
                     "data_uri",
                     "Invalid Data URI: invalid media type parameter. Got: {value}",

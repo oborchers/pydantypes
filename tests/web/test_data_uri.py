@@ -53,6 +53,14 @@ class DataUriModel(BaseModel):
         ("DATA:text/plain,hello", "text/plain", False, "hello"),
         ("data:text/plain;BASE64,SGVsbG8=", "text/plain", True, "SGVsbG8="),
         ("data:text/plain;base64,SGVsbG8%3D", "text/plain", True, "SGVsbG8%3D"),
+        ("data:,Hello%20World", "text/plain;charset=US-ASCII", False, "Hello%20World"),
+        ('data:application/json,{"key":"value"}', "application/json", False, '{"key":"value"}'),
+        (
+            'data:text/plain;charset="utf-8",hello',
+            'text/plain;charset="utf-8"',
+            False,
+            "hello",
+        ),
     ],
 )
 def test_valid_data_uri(
@@ -71,6 +79,13 @@ def test_valid_data_uri(
 def test_data_uri_default_media_type() -> None:
     uri = DataUri("data:,hello")
     assert uri.media_type == "text/plain;charset=US-ASCII"
+
+
+def test_data_uri_properties() -> None:
+    uri = DataUri("data:application/json;charset=utf-8;base64,eyJhIjogMX0=")
+    assert uri.media_type == "application/json;charset=utf-8"
+    assert uri.is_base64 is True
+    assert uri.data == "eyJhIjogMX0="
 
 
 @pytest.mark.parametrize(
@@ -94,6 +109,9 @@ def test_data_uri_default_media_type() -> None:
         "data:text/plain;base64,SGVsbG8",
         "data:text/plain;base64,SGVsbG8===",
         "data:text/plain;base64,hello\nworld",
+        "data:,hello\n",
+        "data:text/plain;base64,SGVsbG8=\n",
+        "data:image/svg+xml;utf8,<svg/>",
     ],
 )
 def test_invalid_data_uri(value: str) -> None:
