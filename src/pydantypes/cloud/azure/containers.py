@@ -13,7 +13,7 @@ _CONTAINER_REGISTRY_NAME_RE = re.compile(r"^[a-zA-Z0-9]{5,50}$")
 
 def _validate_container_registry_name(v: str) -> str:
     """Validate an Azure Container Registry name format."""
-    if not _CONTAINER_REGISTRY_NAME_RE.match(v):
+    if not _CONTAINER_REGISTRY_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_container_registry_name",
             "Invalid Azure Container Registry name: {value}",

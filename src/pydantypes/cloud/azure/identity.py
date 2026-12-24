@@ -18,7 +18,7 @@ _RESOURCE_GROUP_RE = re.compile(r"^[a-zA-Z0-9_\-.()]{1,90}$")
 
 def _validate_subscription_id(v: str) -> str:
     """Validate an Azure subscription ID format."""
-    if not _UUID_RE.match(v):
+    if not _UUID_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_subscription_id",
             "Invalid Azure Subscription ID: {value}",
@@ -46,7 +46,7 @@ SubscriptionId = Annotated[
 
 def _validate_tenant_id(v: str) -> str:
     """Validate an Azure tenant ID format."""
-    if not _UUID_RE.match(v):
+    if not _UUID_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_tenant_id",
             "Invalid Azure Tenant ID: {value}",
@@ -74,7 +74,7 @@ TenantId = Annotated[
 
 def _validate_resource_group_name(v: str) -> str:
     """Validate an Azure resource group name format."""
-    if not _RESOURCE_GROUP_RE.match(v) or v.endswith("."):
+    if not _RESOURCE_GROUP_RE.fullmatch(v) or v.endswith("."):
         raise PydanticCustomError(
             "azure_resource_group_name",
             "Invalid Azure Resource Group name: {value}",

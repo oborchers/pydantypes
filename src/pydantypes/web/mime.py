@@ -28,7 +28,7 @@ class MimeType(str):
 
     def __new__(cls, value: str) -> MimeType:
         """Create and validate a new MimeType instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "mime_type",

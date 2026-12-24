@@ -26,7 +26,7 @@ class SqsQueueUrl(str):
 
     def __new__(cls, value: str) -> SqsQueueUrl:
         """Create and validate a new SqsQueueUrl instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "sqs_queue_url",

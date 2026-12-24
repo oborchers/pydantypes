@@ -13,7 +13,7 @@ _KAFKA_TOPIC_NAME_RE = re.compile(r"^[a-zA-Z0-9._-]{1,249}$")
 
 def _validate_kafka_topic_name(v: str) -> str:
     """Validate a Kafka topic name format."""
-    if not _KAFKA_TOPIC_NAME_RE.match(v):
+    if not _KAFKA_TOPIC_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "kafka_topic_name",
             "Invalid Kafka topic name: {value}",

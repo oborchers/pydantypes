@@ -13,7 +13,7 @@ _HELM_CHART_NAME_RE = re.compile(r"^[a-z0-9][-a-z0-9]*$")
 
 def _validate_helm_chart_name(v: str) -> str:
     """Validate a Helm chart name format."""
-    if not _HELM_CHART_NAME_RE.match(v):
+    if not _HELM_CHART_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "helm_chart_name",
             "Invalid Helm chart name: {value}",

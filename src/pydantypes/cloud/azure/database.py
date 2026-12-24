@@ -17,7 +17,7 @@ _DATABRICKS_WORKSPACE_NAME_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{1,62}[a-z
 
 def _validate_cosmos_db_account_name(v: str) -> str:
     """Validate an Azure Cosmos DB account name format."""
-    if not _COSMOS_DB_ACCOUNT_NAME_RE.match(v):
+    if not _COSMOS_DB_ACCOUNT_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_cosmos_db_account_name",
             "Invalid Azure Cosmos DB account name: {value}",
@@ -28,7 +28,7 @@ def _validate_cosmos_db_account_name(v: str) -> str:
 
 def _validate_sql_server_name(v: str) -> str:
     """Validate an Azure SQL Server name format."""
-    if not _SQL_SERVER_NAME_RE.match(v):
+    if not _SQL_SERVER_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_sql_server_name",
             "Invalid Azure SQL Server name: {value}",
@@ -39,7 +39,7 @@ def _validate_sql_server_name(v: str) -> str:
 
 def _validate_redis_cache_name(v: str) -> str:
     """Validate an Azure Redis Cache name format."""
-    if not _REDIS_CACHE_NAME_RE.match(v):
+    if not _REDIS_CACHE_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_redis_cache_name",
             "Invalid Azure Redis Cache name: {value}",
@@ -50,7 +50,7 @@ def _validate_redis_cache_name(v: str) -> str:
 
 def _validate_data_factory_name(v: str) -> str:
     """Validate an Azure Data Factory name format."""
-    if not _DATA_FACTORY_NAME_RE.match(v):
+    if not _DATA_FACTORY_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_data_factory_name",
             "Invalid Azure Data Factory name: {value}",
@@ -61,7 +61,7 @@ def _validate_data_factory_name(v: str) -> str:
 
 def _validate_databricks_workspace_name(v: str) -> str:
     """Validate an Azure Databricks workspace name format."""
-    if not _DATABRICKS_WORKSPACE_NAME_RE.match(v):
+    if not _DATABRICKS_WORKSPACE_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_databricks_workspace_name",
             "Invalid Azure Databricks workspace name: {value}",

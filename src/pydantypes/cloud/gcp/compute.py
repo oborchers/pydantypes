@@ -15,7 +15,7 @@ _CLOUD_FUNCTION_NAME_RE = re.compile(r"^[a-z]([-a-z0-9]{0,47}[a-z0-9])?$")
 
 def _validate_cloud_run_service_name(v: str) -> str:
     """Validate a Cloud Run service name format."""
-    if not _CLOUD_RUN_SERVICE_NAME_RE.match(v):
+    if not _CLOUD_RUN_SERVICE_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcp_cloud_run_service_name",
             "Invalid GCP Cloud Run service name: {value}",
@@ -26,7 +26,7 @@ def _validate_cloud_run_service_name(v: str) -> str:
 
 def _validate_compute_resource_name(v: str) -> str:
     """Validate a Compute Engine resource name format."""
-    if not _COMPUTE_RESOURCE_NAME_RE.match(v):
+    if not _COMPUTE_RESOURCE_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcp_compute_resource_name",
             "Invalid GCP Compute resource name: {value}",
@@ -37,7 +37,7 @@ def _validate_compute_resource_name(v: str) -> str:
 
 def _validate_cloud_function_name(v: str) -> str:
     """Validate a Cloud Function name format."""
-    if not _CLOUD_FUNCTION_NAME_RE.match(v):
+    if not _CLOUD_FUNCTION_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcp_cloud_function_name",
             "Invalid GCP Cloud Function name: {value}",

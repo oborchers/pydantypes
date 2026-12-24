@@ -25,7 +25,7 @@ class TerraformResourceAddress(str):
 
     def __new__(cls, value: str) -> TerraformResourceAddress:
         """Create and validate a new TerraformResourceAddress instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "terraform_resource_address",

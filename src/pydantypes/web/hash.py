@@ -15,7 +15,7 @@ _MD5_RE = re.compile(r"^[0-9a-fA-F]{32}$")
 
 def _validate_sha256_hex(v: str) -> str:
     """Validate a SHA-256 hex digest format."""
-    if not _SHA256_RE.match(v):
+    if not _SHA256_RE.fullmatch(v):
         raise PydanticCustomError(
             "sha256_hex",
             "Invalid SHA-256 hex digest: expected 64 hex characters. Got: {value}",
@@ -26,7 +26,7 @@ def _validate_sha256_hex(v: str) -> str:
 
 def _validate_sha1_hex(v: str) -> str:
     """Validate a SHA-1 hex digest format."""
-    if not _SHA1_RE.match(v):
+    if not _SHA1_RE.fullmatch(v):
         raise PydanticCustomError(
             "sha1_hex",
             "Invalid SHA-1 hex digest: expected 40 hex characters. Got: {value}",
@@ -37,7 +37,7 @@ def _validate_sha1_hex(v: str) -> str:
 
 def _validate_md5_hex(v: str) -> str:
     """Validate an MD5 hex digest format."""
-    if not _MD5_RE.match(v):
+    if not _MD5_RE.fullmatch(v):
         raise PydanticCustomError(
             "md5_hex",
             "Invalid MD5 hex digest: expected 32 hex characters. Got: {value}",

@@ -26,7 +26,7 @@ class TableIdentifier(str):
 
     def __new__(cls, value: str) -> TableIdentifier:
         """Create and validate a new TableIdentifier instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "table_identifier",
@@ -73,7 +73,7 @@ _SQL_IDENTIFIER_RE = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_]*$")
 
 def _validate_sql_identifier(v: str) -> str:
     """Validate a SQL identifier format."""
-    if not _SQL_IDENTIFIER_RE.match(v):
+    if not _SQL_IDENTIFIER_RE.fullmatch(v):
         raise PydanticCustomError(
             "sql_identifier",
             "Invalid SQL identifier: {value}",

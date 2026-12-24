@@ -62,7 +62,7 @@ class Host(str):
 
         # Try domain name — strip a single trailing dot (DNS absolute notation)
         domain_value = value[:-1] if value.endswith(".") and not value.endswith("..") else value
-        if _DOMAIN_RE.match(domain_value):
+        if _DOMAIN_RE.fullmatch(domain_value):
             normalized = domain_value.lower()
             instance = str.__new__(cls, normalized)
             instance.host_type = "domain"
@@ -142,7 +142,7 @@ class Fqdn(str):
                     "Invalid FQDN: each label must be 1-63 characters. Got: {value}",
                     {"value": value},
                 )
-            if not _FQDN_LABEL_RE.match(label):
+            if not _FQDN_LABEL_RE.fullmatch(label):
                 raise PydanticCustomError(
                     "fqdn",
                     "Invalid FQDN: label contains invalid characters. Got: {value}",
@@ -197,7 +197,7 @@ class PortRange(str):
 
     def __new__(cls, value: str) -> PortRange:
         """Create and validate a new PortRange instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "port_range",

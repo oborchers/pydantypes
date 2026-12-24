@@ -47,8 +47,8 @@ class Urn(str):
 
     def __new__(cls, value: str) -> Urn:
         """Create and validate a new Urn instance."""
-        m = cls._pattern.match(value)
-        if not m:
+        m = cls._pattern.fullmatch(value)
+        if not m or value.endswith(("\r", "\n")):
             raise PydanticCustomError(
                 "urn",
                 "Invalid URN: {value}",

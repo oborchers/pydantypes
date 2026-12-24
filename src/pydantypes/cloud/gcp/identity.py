@@ -21,7 +21,7 @@ _RESERVED_PROJECT_IDS = frozenset({"google", "undefined", "null", "ssl"})
 
 def _validate_project_id(v: str) -> str:
     """Validate a GCP project ID format."""
-    if not _PROJECT_ID_RE.match(v):
+    if not _PROJECT_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcp_project_id",
             "Invalid GCP project ID: {value}",
@@ -38,7 +38,7 @@ def _validate_project_id(v: str) -> str:
 
 def _validate_project_number(v: str) -> str:
     """Validate a GCP project number format."""
-    if not _PROJECT_NUMBER_RE.match(v):
+    if not _PROJECT_NUMBER_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcp_project_number",
             "Invalid GCP project number: {value}",
@@ -49,7 +49,7 @@ def _validate_project_number(v: str) -> str:
 
 def _validate_billing_account_id(v: str) -> str:
     """Validate a GCP billing account ID format."""
-    if not _BILLING_ACCOUNT_ID_RE.match(v):
+    if not _BILLING_ACCOUNT_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcp_billing_account_id",
             "Invalid GCP billing account ID: {value}",
@@ -60,7 +60,7 @@ def _validate_billing_account_id(v: str) -> str:
 
 def _validate_organization_id(v: str) -> str:
     """Validate a GCP organization ID format."""
-    if not _ORGANIZATION_ID_RE.match(v):
+    if not _ORGANIZATION_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcp_organization_id",
             "Invalid GCP organization ID: {value}",
@@ -146,7 +146,7 @@ class ServiceAccountEmail(str):
 
     def __new__(cls, value: str) -> ServiceAccountEmail:
         """Create and validate a new ServiceAccountEmail instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "gcp_service_account_email",

@@ -14,7 +14,7 @@ _COGNITO_USER_POOL_ID_RE = re.compile(r"^[\w-]+_[0-9a-zA-Z]+$")
 
 def _validate_account_id(v: str) -> str:
     """Validate an AWS account ID format."""
-    if not _ACCOUNT_ID_RE.match(v):
+    if not _ACCOUNT_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "aws_account_id",
             "Invalid AWS Account ID: must be a 12-digit string. Got: {value}",
@@ -31,7 +31,7 @@ def _validate_cognito_user_pool_id(v: str) -> str:
             "Invalid Cognito User Pool ID: exceeds 55 characters. Got: {value}",
             {"value": v},
         )
-    if not _COGNITO_USER_POOL_ID_RE.match(v):
+    if not _COGNITO_USER_POOL_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "cognito_user_pool_id",
             "Invalid Cognito User Pool ID: {value}",

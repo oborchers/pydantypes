@@ -32,7 +32,7 @@ class KeyVaultUri(str):
 
     def __new__(cls, value: str) -> KeyVaultUri:
         """Create and validate a new KeyVaultUri instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "azure_key_vault_uri",
@@ -72,7 +72,7 @@ class KeyVaultUri(str):
 
 def _validate_key_vault_name(v: str) -> str:
     """Validate an Azure Key Vault name format."""
-    if not _KEY_VAULT_NAME_RE.match(v):
+    if not _KEY_VAULT_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_key_vault_name",
             "Invalid Azure Key Vault name: {value}",
@@ -83,7 +83,7 @@ def _validate_key_vault_name(v: str) -> str:
 
 def _validate_key_vault_secret_name(v: str) -> str:
     """Validate an Azure Key Vault secret name format."""
-    if not _KEY_VAULT_SECRET_NAME_RE.match(v):
+    if not _KEY_VAULT_SECRET_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_key_vault_secret_name",
             "Invalid Azure Key Vault secret name: {value}",

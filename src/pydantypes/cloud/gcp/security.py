@@ -24,7 +24,7 @@ class SecretManagerSecretName(str):
 
     def __new__(cls, value: str) -> SecretManagerSecretName:
         """Create and validate a new SecretManagerSecretName instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "gcp_secret_manager_secret_name",
@@ -78,7 +78,7 @@ class SecretManagerVersionName(str):
 
     def __new__(cls, value: str) -> SecretManagerVersionName:
         """Create and validate a new SecretManagerVersionName instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "gcp_secret_manager_version_name",
@@ -135,7 +135,7 @@ class KmsKeyName(str):
 
     def __new__(cls, value: str) -> KmsKeyName:
         """Create and validate a new KmsKeyName instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "gcp_kms_key_name",

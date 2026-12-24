@@ -19,7 +19,7 @@ _SPANNER_DATABASE_ID_RE = re.compile(r"^[a-z][a-z0-9_-]*[a-z0-9]$")
 
 def _validate_bigquery_dataset_id(v: str) -> str:
     """Validate a BigQuery dataset ID format."""
-    if not _BIGQUERY_DATASET_ID_RE.match(v):
+    if not _BIGQUERY_DATASET_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcp_bigquery_dataset_id",
             "Invalid GCP BigQuery dataset ID: {value}",
@@ -36,7 +36,7 @@ def _validate_cloud_sql_instance_id(v: str) -> str:
             "Invalid GCP Cloud SQL instance ID: exceeds 84 characters. Got: {value}",
             {"value": v},
         )
-    if not _CLOUD_SQL_INSTANCE_ID_RE.match(v):
+    if not _CLOUD_SQL_INSTANCE_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcp_cloud_sql_instance_id",
             "Invalid GCP Cloud SQL instance ID: {value}",
@@ -53,7 +53,7 @@ def _validate_spanner_instance_id(v: str) -> str:
             "Invalid GCP Spanner instance ID: must be 2-64 characters. Got: {value}",
             {"value": v},
         )
-    if not _SPANNER_INSTANCE_ID_RE.match(v):
+    if not _SPANNER_INSTANCE_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcp_spanner_instance_id",
             "Invalid GCP Spanner instance ID: {value}",
@@ -70,7 +70,7 @@ def _validate_spanner_database_id(v: str) -> str:
             "Invalid GCP Spanner database ID: must be 2-30 characters. Got: {value}",
             {"value": v},
         )
-    if not _SPANNER_DATABASE_ID_RE.match(v):
+    if not _SPANNER_DATABASE_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcp_spanner_database_id",
             "Invalid GCP Spanner database ID: {value}",
@@ -126,7 +126,7 @@ class BigQueryTableId(str):
 
     def __new__(cls, value: str) -> BigQueryTableId:
         """Create and validate a new BigQueryTableId instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "gcp_bigquery_table_id",
