@@ -18,7 +18,7 @@ _API_MANAGEMENT_NAME_RE = re.compile(r"^[a-zA-Z]([a-zA-Z0-9-]{0,48}[a-zA-Z0-9])?
 
 def _validate_function_app_name(v: str) -> str:
     """Validate an Azure Function App name format."""
-    if not _FUNCTION_APP_NAME_RE.match(v):
+    if not _FUNCTION_APP_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_function_app_name",
             "Invalid Azure Function App name: {value}",
@@ -29,7 +29,7 @@ def _validate_function_app_name(v: str) -> str:
 
 def _validate_app_service_name(v: str) -> str:
     """Validate an Azure App Service name format."""
-    if not _APP_SERVICE_NAME_RE.match(v):
+    if not _APP_SERVICE_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_app_service_name",
             "Invalid Azure App Service name: {value}",
@@ -40,7 +40,7 @@ def _validate_app_service_name(v: str) -> str:
 
 def _validate_aks_cluster_name(v: str) -> str:
     """Validate an Azure AKS cluster name format."""
-    if not _AKS_CLUSTER_NAME_RE.match(v):
+    if not _AKS_CLUSTER_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_aks_cluster_name",
             "Invalid Azure AKS cluster name: {value}",
@@ -51,7 +51,7 @@ def _validate_aks_cluster_name(v: str) -> str:
 
 def _validate_container_app_name(v: str) -> str:
     """Validate an Azure Container App name format."""
-    if not _CONTAINER_APP_NAME_RE.match(v):
+    if not _CONTAINER_APP_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_container_app_name",
             "Invalid Azure Container App name: {value}",
@@ -62,7 +62,7 @@ def _validate_container_app_name(v: str) -> str:
 
 def _validate_log_analytics_workspace_name(v: str) -> str:
     """Validate an Azure Log Analytics workspace name format."""
-    if not _LOG_ANALYTICS_WORKSPACE_NAME_RE.match(v):
+    if not _LOG_ANALYTICS_WORKSPACE_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_log_analytics_workspace_name",
             "Invalid Azure Log Analytics workspace name: {value}",
@@ -73,7 +73,7 @@ def _validate_log_analytics_workspace_name(v: str) -> str:
 
 def _validate_api_management_name(v: str) -> str:
     """Validate an Azure API Management name format."""
-    if not _API_MANAGEMENT_NAME_RE.match(v):
+    if not _API_MANAGEMENT_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_api_management_name",
             "Invalid Azure API Management name: {value}",

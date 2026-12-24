@@ -17,7 +17,7 @@ _STORAGE_ACCOUNT_NAME_RE = re.compile(r"^[a-z0-9]{3,24}$")
 
 def _validate_storage_account_name(v: str) -> str:
     """Validate an Azure Storage account name format."""
-    if not _STORAGE_ACCOUNT_NAME_RE.match(v):
+    if not _STORAGE_ACCOUNT_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_storage_account_name",
             "Invalid Azure Storage account name: {value}",
@@ -60,7 +60,7 @@ class BlobStorageUri(CloudStorageUri):
 
     def __new__(cls, value: str) -> BlobStorageUri:
         """Create and validate a new BlobStorageUri instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "azure_blob_storage_uri",

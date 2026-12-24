@@ -22,6 +22,8 @@ class Jwt(str):
 
     def __new__(cls, value: str) -> Jwt:
         """Create and validate a new Jwt instance."""
+        if value.endswith(("\r", "\n")):
+            raise PydanticCustomError("jwt", "Invalid JWT: unexpected trailing newline")
         parts = value.split(".")
         if len(parts) != 3:
             raise PydanticCustomError(

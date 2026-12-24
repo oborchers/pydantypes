@@ -76,7 +76,7 @@ class Zone(str):
 
     def __new__(cls, value: str) -> Zone:
         """Create and validate a new Zone instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError("gcp_zone", "Invalid GCP Zone: {value}", {"value": value})
         region_str = m.group(1)

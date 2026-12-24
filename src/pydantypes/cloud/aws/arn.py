@@ -29,7 +29,7 @@ class Arn(str):
 
     def __new__(cls, value: str) -> Arn:
         """Create and validate a new Arn instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "arn",

@@ -17,7 +17,7 @@ _GCS_BUCKET_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]$")
 
 def _validate_gcs_bucket_name(v: str) -> str:
     """Validate a GCS bucket name format."""
-    if not _GCS_BUCKET_NAME_RE.match(v):
+    if not _GCS_BUCKET_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "gcs_bucket_name",
             "Invalid GCS bucket name: {value}",
@@ -79,7 +79,7 @@ class GcsUri(CloudStorageUri):
 
     def __new__(cls, value: str) -> GcsUri:
         """Create and validate a new GcsUri instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError("gcs_uri", "Invalid GCS URI: {value}", {"value": value})
         bucket = m.group(1)

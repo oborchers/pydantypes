@@ -112,6 +112,7 @@ def test_urn_case_insensitive_prefix() -> None:
         "urn::nss",
         "http://example.com",
         "urn:urn-reserved:something",
+        "urn:example:resource?=query\n",
     ],
 )
 def test_invalid_urn(value: str) -> None:

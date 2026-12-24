@@ -26,7 +26,7 @@ class EcrRepositoryUri(str):
 
     def __new__(cls, value: str) -> EcrRepositoryUri:
         """Create and validate a new EcrRepositoryUri instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "ecr_repository_uri",

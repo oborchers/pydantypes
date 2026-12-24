@@ -14,7 +14,7 @@ _EVENT_HUB_NAMESPACE_NAME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9-]{4,48}[a-zA-Z0-
 
 def _validate_service_bus_namespace(v: str) -> str:
     """Validate an Azure Service Bus namespace format."""
-    if not _SERVICE_BUS_NAMESPACE_RE.match(v):
+    if not _SERVICE_BUS_NAMESPACE_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_service_bus_namespace",
             "Invalid Azure Service Bus namespace: {value}",
@@ -25,7 +25,7 @@ def _validate_service_bus_namespace(v: str) -> str:
 
 def _validate_event_hub_namespace_name(v: str) -> str:
     """Validate an Azure Event Hub namespace name format."""
-    if not _EVENT_HUB_NAMESPACE_NAME_RE.match(v):
+    if not _EVENT_HUB_NAMESPACE_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "azure_event_hub_namespace_name",
             "Invalid Azure Event Hub namespace name: {value}",

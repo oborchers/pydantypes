@@ -31,8 +31,8 @@ class ResourceId(str):
 
     def __new__(cls, value: str) -> ResourceId:
         """Create and validate a new ResourceId instance."""
-        m = cls._pattern.match(value)
-        if not m:
+        m = cls._pattern.fullmatch(value)
+        if not m or value.endswith(("\r", "\n")):
             raise PydanticCustomError(
                 "azure_resource_id",
                 "Invalid Azure Resource ID: {value}",

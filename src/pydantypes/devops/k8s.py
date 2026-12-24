@@ -18,7 +18,7 @@ _K8S_LABEL_VALUE_RE = re.compile(r"^[a-zA-Z0-9]([a-zA-Z0-9._-]{0,61}[a-zA-Z0-9])
 
 def _validate_k8s_namespace_name(v: str) -> str:
     """Validate a Kubernetes namespace name format."""
-    if not _K8S_NAMESPACE_RE.match(v):
+    if not _K8S_NAMESPACE_RE.fullmatch(v):
         raise PydanticCustomError(
             "k8s_namespace_name",
             "Invalid Kubernetes namespace name: {value}",
@@ -48,7 +48,7 @@ _K8S_DNS_LABEL_RE = re.compile(r"^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$")
 
 def _validate_k8s_dns_label(v: str) -> str:
     """Validate a Kubernetes DNS label format."""
-    if not _K8S_DNS_LABEL_RE.match(v):
+    if not _K8S_DNS_LABEL_RE.fullmatch(v):
         raise PydanticCustomError(
             "k8s_dns_label",
             "Invalid Kubernetes DNS label (RFC 1035): {value}",
@@ -76,7 +76,7 @@ K8sDnsLabel = Annotated[
 
 def _validate_k8s_resource_name(v: str) -> str:
     """Validate a Kubernetes resource name format."""
-    if not _K8S_RESOURCE_RE.match(v):
+    if not _K8S_RESOURCE_RE.fullmatch(v):
         raise PydanticCustomError(
             "k8s_resource_name",
             "Invalid Kubernetes resource name: {value}",
@@ -124,7 +124,7 @@ class K8sLabelKey(str):
 
     def __new__(cls, value: str) -> K8sLabelKey:
         """Create and validate a new K8sLabelKey instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "k8s_label_key",
@@ -167,7 +167,7 @@ def _validate_k8s_label_value(v: str) -> str:
     """Validate a Kubernetes label value format."""
     if v == "":
         return v
-    if not _K8S_LABEL_VALUE_RE.match(v):
+    if not _K8S_LABEL_VALUE_RE.fullmatch(v):
         raise PydanticCustomError(
             "k8s_label_value",
             "Invalid Kubernetes label value: {value}",

@@ -20,7 +20,7 @@ _GIT_COMMIT_SHA_RE = re.compile(r"^[0-9a-fA-F]{40}$")
 
 def _validate_git_commit_sha(v: str) -> str:
     """Validate a Git commit SHA-1 hash."""
-    if not _GIT_COMMIT_SHA_RE.match(v):
+    if not _GIT_COMMIT_SHA_RE.fullmatch(v):
         raise PydanticCustomError(
             "git_commit_sha",
             "Invalid Git commit SHA: expected 40 hex characters. Got: {value}",
@@ -56,7 +56,7 @@ _GIT_SHORT_SHA_RE = re.compile(r"^[0-9a-fA-F]{7,40}$")
 
 def _validate_git_short_sha(v: str) -> str:
     """Validate a Git short SHA prefix."""
-    if not _GIT_SHORT_SHA_RE.match(v):
+    if not _GIT_SHORT_SHA_RE.fullmatch(v):
         raise PydanticCustomError(
             "git_short_sha",
             "Invalid Git short SHA: expected 7-40 hex characters. Got: {value}",
@@ -195,7 +195,7 @@ class GitSshUrl(str):
 
     def __new__(cls, value: str) -> GitSshUrl:
         """Create and validate a new GitSshUrl instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "git_ssh_url",
@@ -266,7 +266,7 @@ class GitHttpsUrl(str):
 
     def __new__(cls, value: str) -> GitHttpsUrl:
         """Create and validate a new GitHttpsUrl instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "git_https_url",

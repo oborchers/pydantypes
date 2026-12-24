@@ -24,7 +24,7 @@ class PubSubTopicName(str):
 
     def __new__(cls, value: str) -> PubSubTopicName:
         """Create and validate a new PubSubTopicName instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "gcp_pubsub_topic_name",
@@ -83,7 +83,7 @@ class PubSubSubscriptionName(str):
 
     def __new__(cls, value: str) -> PubSubSubscriptionName:
         """Create and validate a new PubSubSubscriptionName instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "gcp_pubsub_subscription_name",

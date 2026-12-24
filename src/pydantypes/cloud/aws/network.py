@@ -21,21 +21,21 @@ _ROUTE53_HOSTED_ZONE_ID_RE = re.compile(r"^Z[A-Z0-9]{1,31}$")
 
 def _validate_vpc_id(v: str) -> str:
     """Validate a VPC ID format."""
-    if not _VPC_ID_RE.match(v):
+    if not _VPC_ID_RE.fullmatch(v):
         raise PydanticCustomError("vpc_id", "Invalid VPC ID: {value}", {"value": v})
     return v
 
 
 def _validate_subnet_id(v: str) -> str:
     """Validate a Subnet ID format."""
-    if not _SUBNET_ID_RE.match(v):
+    if not _SUBNET_ID_RE.fullmatch(v):
         raise PydanticCustomError("subnet_id", "Invalid Subnet ID: {value}", {"value": v})
     return v
 
 
 def _validate_security_group_id(v: str) -> str:
     """Validate a Security Group ID format."""
-    if not _SECURITY_GROUP_ID_RE.match(v):
+    if not _SECURITY_GROUP_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "security_group_id", "Invalid Security Group ID: {value}", {"value": v}
         )
@@ -44,14 +44,14 @@ def _validate_security_group_id(v: str) -> str:
 
 def _validate_nat_gateway_id(v: str) -> str:
     """Validate a NAT Gateway ID format."""
-    if not _NAT_GATEWAY_ID_RE.match(v):
+    if not _NAT_GATEWAY_ID_RE.fullmatch(v):
         raise PydanticCustomError("nat_gateway_id", "Invalid NAT Gateway ID: {value}", {"value": v})
     return v
 
 
 def _validate_internet_gateway_id(v: str) -> str:
     """Validate an Internet Gateway ID format."""
-    if not _INTERNET_GATEWAY_ID_RE.match(v):
+    if not _INTERNET_GATEWAY_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "internet_gateway_id", "Invalid Internet Gateway ID: {value}", {"value": v}
         )
@@ -60,7 +60,7 @@ def _validate_internet_gateway_id(v: str) -> str:
 
 def _validate_elastic_ip_allocation_id(v: str) -> str:
     """Validate an Elastic IP allocation ID format."""
-    if not _ELASTIC_IP_ALLOCATION_ID_RE.match(v):
+    if not _ELASTIC_IP_ALLOCATION_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "elastic_ip_allocation_id",
             "Invalid Elastic IP Allocation ID: {value}",
@@ -71,14 +71,14 @@ def _validate_elastic_ip_allocation_id(v: str) -> str:
 
 def _validate_eni_id(v: str) -> str:
     """Validate an ENI ID format."""
-    if not _ENI_ID_RE.match(v):
+    if not _ENI_ID_RE.fullmatch(v):
         raise PydanticCustomError("eni_id", "Invalid ENI ID: {value}", {"value": v})
     return v
 
 
 def _validate_cloudfront_distribution_id(v: str) -> str:
     """Validate a CloudFront distribution ID format."""
-    if not _CLOUDFRONT_DISTRIBUTION_ID_RE.match(v):
+    if not _CLOUDFRONT_DISTRIBUTION_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "cloudfront_distribution_id",
             "Invalid CloudFront Distribution ID: {value}",
@@ -89,7 +89,7 @@ def _validate_cloudfront_distribution_id(v: str) -> str:
 
 def _validate_route53_hosted_zone_id(v: str) -> str:
     """Validate a Route53 hosted zone ID format."""
-    if not _ROUTE53_HOSTED_ZONE_ID_RE.match(v):
+    if not _ROUTE53_HOSTED_ZONE_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "route53_hosted_zone_id",
             "Invalid Route53 Hosted Zone ID: {value}",

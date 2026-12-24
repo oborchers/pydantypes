@@ -21,7 +21,7 @@ def _validate_slug(v: str) -> str:
             "Invalid slug: must be at most {max_length} characters. Got: {value}",
             {"value": v, "max_length": _SLUG_MAX_LENGTH},
         )
-    if not _SLUG_RE.match(v):
+    if not _SLUG_RE.fullmatch(v):
         raise PydanticCustomError(
             "slug",
             "Invalid slug: must be lowercase alphanumeric with hyphens. Got: {value}",

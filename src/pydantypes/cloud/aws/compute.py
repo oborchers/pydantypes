@@ -17,7 +17,7 @@ _EKS_CLUSTER_NAME_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}$")
 
 def _validate_ec2_instance_id(v: str) -> str:
     """Validate an EC2 instance ID format."""
-    if not _EC2_INSTANCE_ID_RE.match(v):
+    if not _EC2_INSTANCE_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "ec2_instance_id",
             "Invalid EC2 Instance ID: {value}",
@@ -28,7 +28,7 @@ def _validate_ec2_instance_id(v: str) -> str:
 
 def _validate_lambda_function_name(v: str) -> str:
     """Validate a Lambda function name format."""
-    if not _LAMBDA_FUNCTION_NAME_RE.match(v):
+    if not _LAMBDA_FUNCTION_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "lambda_function_name",
             "Invalid Lambda function name: {value}",
@@ -39,7 +39,7 @@ def _validate_lambda_function_name(v: str) -> str:
 
 def _validate_ami_id(v: str) -> str:
     """Validate an AMI ID format."""
-    if not _AMI_ID_RE.match(v):
+    if not _AMI_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "ami_id",
             "Invalid AMI ID: {value}",
@@ -50,7 +50,7 @@ def _validate_ami_id(v: str) -> str:
 
 def _validate_ecs_cluster_name(v: str) -> str:
     """Validate an ECS cluster name format."""
-    if not _ECS_CLUSTER_NAME_RE.match(v):
+    if not _ECS_CLUSTER_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "ecs_cluster_name",
             "Invalid ECS cluster name: {value}",
@@ -61,7 +61,7 @@ def _validate_ecs_cluster_name(v: str) -> str:
 
 def _validate_eks_cluster_name(v: str) -> str:
     """Validate an EKS cluster name format."""
-    if not _EKS_CLUSTER_NAME_RE.match(v):
+    if not _EKS_CLUSTER_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "eks_cluster_name",
             "Invalid EKS cluster name: {value}",

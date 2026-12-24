@@ -20,7 +20,7 @@ _EBS_SNAPSHOT_ID_RE = re.compile(r"^snap-[0-9a-f]{8,17}$")
 
 def _validate_s3_bucket_name(v: str) -> str:
     """Validate an S3 bucket name format."""
-    if not _S3_BUCKET_NAME_RE.match(v):
+    if not _S3_BUCKET_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "s3_bucket_name",
             "Invalid S3 bucket name: {value}",
@@ -63,7 +63,7 @@ def _validate_s3_bucket_name(v: str) -> str:
 
 def _validate_ebs_volume_id(v: str) -> str:
     """Validate an EBS volume ID format."""
-    if not _EBS_VOLUME_ID_RE.match(v):
+    if not _EBS_VOLUME_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "ebs_volume_id",
             "Invalid EBS Volume ID: {value}",
@@ -74,7 +74,7 @@ def _validate_ebs_volume_id(v: str) -> str:
 
 def _validate_ebs_snapshot_id(v: str) -> str:
     """Validate an EBS snapshot ID format."""
-    if not _EBS_SNAPSHOT_ID_RE.match(v):
+    if not _EBS_SNAPSHOT_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "ebs_snapshot_id",
             "Invalid EBS Snapshot ID: {value}",
@@ -112,7 +112,7 @@ class S3Uri(CloudStorageUri):
 
     def __new__(cls, value: str) -> S3Uri:
         """Create and validate a new S3Uri instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "s3_uri",

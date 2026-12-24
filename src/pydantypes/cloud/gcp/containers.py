@@ -34,7 +34,7 @@ class ArtifactRegistryImageUri(str):
 
     def __new__(cls, value: str) -> ArtifactRegistryImageUri:
         """Create and validate a new ArtifactRegistryImageUri instance."""
-        m = cls._pattern.match(value)
+        m = cls._pattern.fullmatch(value)
         if not m:
             raise PydanticCustomError(
                 "gcp_artifact_registry_image_uri",

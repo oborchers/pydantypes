@@ -14,7 +14,7 @@ _RDS_INSTANCE_ID_RE = re.compile(r"^[a-z][a-z0-9-]{0,62}$")
 
 def _validate_dynamodb_table_name(v: str) -> str:
     """Validate a DynamoDB table name format."""
-    if not _DYNAMODB_TABLE_NAME_RE.match(v):
+    if not _DYNAMODB_TABLE_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "dynamodb_table_name",
             "Invalid DynamoDB table name: {value}",
@@ -25,7 +25,7 @@ def _validate_dynamodb_table_name(v: str) -> str:
 
 def _validate_rds_instance_id(v: str) -> str:
     """Validate an RDS instance identifier format."""
-    if not _RDS_INSTANCE_ID_RE.match(v):
+    if not _RDS_INSTANCE_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "rds_instance_id",
             "Invalid RDS instance ID: {value}",

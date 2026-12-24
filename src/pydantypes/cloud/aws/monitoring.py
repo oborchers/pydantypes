@@ -13,7 +13,7 @@ _CLOUDWATCH_LOG_GROUP_NAME_RE = re.compile(r"^[.\-_/#A-Za-z0-9]{1,512}$")
 
 def _validate_cloudwatch_log_group_name(v: str) -> str:
     """Validate a CloudWatch log group name format."""
-    if not _CLOUDWATCH_LOG_GROUP_NAME_RE.match(v):
+    if not _CLOUDWATCH_LOG_GROUP_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "cloudwatch_log_group_name",
             "Invalid CloudWatch Log Group name: {value}",

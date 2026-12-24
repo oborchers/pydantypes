@@ -17,7 +17,7 @@ _SSM_PARAMETER_NAME_RE = re.compile(r"^[a-zA-Z0-9_./-]+$")
 
 def _validate_kms_key_id(v: str) -> str:
     """Validate a KMS key ID format."""
-    if not _KMS_KEY_ID_RE.match(v):
+    if not _KMS_KEY_ID_RE.fullmatch(v):
         raise PydanticCustomError(
             "kms_key_id",
             "Invalid KMS Key ID: {value}",
@@ -28,7 +28,7 @@ def _validate_kms_key_id(v: str) -> str:
 
 def _validate_secrets_manager_secret_name(v: str) -> str:
     """Validate a Secrets Manager secret name format."""
-    if not _SECRETS_MANAGER_SECRET_NAME_RE.match(v):
+    if not _SECRETS_MANAGER_SECRET_NAME_RE.fullmatch(v):
         raise PydanticCustomError(
             "secrets_manager_secret_name",
             "Invalid Secrets Manager secret name: {value}",
@@ -39,7 +39,7 @@ def _validate_secrets_manager_secret_name(v: str) -> str:
 
 def _validate_ssm_parameter_name(v: str) -> str:
     """Validate an SSM parameter name format."""
-    if not _SSM_PARAMETER_NAME_RE.match(v) or len(v) > 1011:
+    if not _SSM_PARAMETER_NAME_RE.fullmatch(v) or len(v) > 1011:
         raise PydanticCustomError(
             "ssm_parameter_name",
             "Invalid SSM Parameter name: {value}",
